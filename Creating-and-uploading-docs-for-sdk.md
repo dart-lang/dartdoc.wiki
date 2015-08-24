@@ -1,4 +1,4 @@
-# Creating and uploading docs for the Dart SDK
+
 
 These are instructions to manually generate docs for the Dart SDK and upload to GCS storage to be served on api.dartlang.org.
 
