@@ -7,7 +7,7 @@ These are instructions to manually generate docs for the Dart SDK and upload to 
 ## Generate the docs for the Dart SDK
 
     $ dartdoc --dart-sdk /pathTo/dart-sdk1.11.3 --sdk-docs --output ~/sdkDocs
-      --footer /pathTo/sdk/tools/bots/dartdoc_footer.html 
+      --footer /pathTo/sdk/tools/bots/dartdoc_footer.html  --rel-canonical-prefix=https://api.dartlang.org/stable
 
 ## Upload the generated docs to GCS
 
