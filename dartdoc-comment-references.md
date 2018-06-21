@@ -8,9 +8,9 @@ Comment references are wrapped in brackets within comments preceding classes, li
 
 ## Examples
 
-Default constructor: `[MyClass.MyClass]`
-Named constructors: `[MyClass.namedConstructor]`
-From a class with a conflicting member name, the top-level variable of the same name in that library:
+* Default constructor: `[MyClass.MyClass]`
+* Named constructors: `[MyClass.namedConstructor]`
+* From a class with a conflicting member name, the top-level variable of the same name in that library:
 
 ```dart
 library mylib;
