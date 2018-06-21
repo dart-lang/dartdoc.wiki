@@ -19,8 +19,9 @@ final String myString = "hi";
 class A {
   final String myString = "there";
 
-  // [myString] - refers to A.myString
-  // [myLib.myString] - refers to the top level myString
+  /// The lovely [A] class's [foo] method.
+  /// [myString] - refers to A.myString
+  /// [myLib.myString] - refers to the top level myString
   void foo() {}
 }
 ```
