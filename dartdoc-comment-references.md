@@ -13,7 +13,7 @@ Comment references are wrapped in brackets within comments preceding classes, li
 * From a class with a conflicting member name, the top-level variable of the same name in that library:
 
 ```dart
-library mylib;
+library myLib;
 final String myString = "hi";
 
 class A {
