@@ -22,11 +22,29 @@ TODO(srawlins): Document region, lang, `--example-path-prefix`.
 
 ## Injected HTML
 
-TODO(srawlins): Document
+You can render plain, unmodified HTML by including it between an `{@inject-html}` directive and an `{@end-inject-html}` directive. The directives take no arguments:
+
+```none
+{@inject-html}
+INJECTED HTML
+{@end-inject-html}
+```
+
+The `{@inject-html}` directive is only available when the `--inject-html` flag is passed to dartdoc. It is not available for documentation published on https://pub.dev.
 
 ## Animations
 
-TODO(srawlins): Document
+You can embed HTML5 videos with the `{@animation}` directive. This directive accepts width and height arguments, and an optional ID argument:
+
+```none
+{@animation 320 240 URL [id=ID]}
+```
+
+This directive renders the HTML which embeds an HTML5 video.
+
+The optional ID should be a unique id that is a valid JavaScript identifier, and will be used as the id for the video tag. If no ID is supplied, then a unique identifier (starting with "animation_") will be generated.
+
+The width and height must be integers specifying the dimensions of the video file in pixels.
 
 ## YouTube videos
 
