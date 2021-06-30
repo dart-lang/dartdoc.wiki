@@ -56,9 +56,34 @@ The **commentReference** isolated from the prefix/suffix, consists of a period-s
 
 **packageName** is the name of a Dart "package", which can be the Dart SDK, a pub or pub-like package defined by a pubspec.yaml file, or another package type if dartdoc is extended to support it.  Like **libraryName**, this can create ambiguities in parsing.  See below for how this is handled.
 
-A **dartdocIdentifier** is different from a dart identifier in that it can include the word `operator`, some intervening whitespace, and a Dart operator, itself.   
+A **dartdocIdentifier** is different from a Dart identifier in that it can include the word `operator`, some intervening whitespace, and a Dart operator, itself.   
 
-### Basic syntax
+### Basic Syntax
+
+Here are some **rawCommentReference** examples (with the enclosing brackets for clarity) along with descriptions of how Dartdoc will parse them.
+
+ * `[anIdentifier]` : This is just a single **dartdocIdentifier** with nothing special about it.
+ * `[AThing.AnotherThing]` : This is parsed as two **dartdocIdentifier**s chained together.
+ * `[Foo.operator +]` : Two **dartdocIdentifier**s chained together again.
+ * `[var libName.topLevelName.memberName]` : The `var` is treated as **leadingJunk**, and this is three identifiers together.
+ * `[packageName.topLevelName.functionName()]` : Three identifiers chained together, but the parser notes that we have a **callablePostfixHint**.
+ * `[new ClassName.ConstructorName()]` : Two identifiers chained together, the parser noting the presence of **callablePostFixHint** and **constructorPrefixHint**.
+
+### Ambiguous Syntax Handling
+
+Some aspects that really should be handled in the parser are instead handled at evaluation time due to the ambiguity introduced by library and package names allowing periods.  There is no way of knowing up front whether a reference might eventually be evaluated as a library name containing multiple names.
+
+A library can therefore be ambiguous with its own members in terms of naming.  Does `foo.Thing.AnotherThing` refer to a library literally named `foo.Thing.AnotherThing`, a top level variable named `AnotherThing` in the library named `foo.Thing`, or a member of class `Thing` named `AnotherThing` in library `Foo`, and so on.   Dartdoc answers this question by not answering it, and searching every possibility in sequence until it finds a match.  While convenient for users who therefore don't have to worry about these ambiguities unless there is a problem, this is likely to change in the future as ambiguous parsing is confusing when there is a problem.
+
+Dartdoc **always tries interpreting as though package names and library names do not contain periods, first**.   So, it is recommended to avoid creating package names and libraries with periods in it until this ambiguity issue can be addressed with a syntax change in a future version of dartdoc.
+
+## Evaluation
+
+Dartdoc evaluates comment references after parsing to attempt to match the comment reference to part of the public or private API surface -- or a library or package.   If found and public, that will result in a hyperlink being generated to the documentation page for the requested symbol, library, or package.
+
+### Simple evaluation
+
+
 
 ### Member variables
 
@@ -68,22 +93,15 @@ A **dartdocIdentifier** is different from a dart identifier in that it can inclu
 
 ### Constructors
 
-### Ambiguous Syntax
-
-## Evaluation
-
-### Simple evaluation
-
 ### Borrowing documentation via superchains
 
 ### Exports, reexports, and scope
 
-
-## Caveats
-
 ### Ambiguous Evaluation
 
-### Disambiguation Rules
+
+
+## Disambiguation
 
 
 ## Resolving errors
@@ -97,11 +115,11 @@ A **dartdocIdentifier** is different from a dart identifier in that it can inclu
 * Default constructor: `[MyClass.MyClass]`
 * Named constructors: `[MyClass.namedConstructor]`
 
-### From a class with a conflicting member name, the top-level variable of the same name in that library:
-
 ```dart
 library myLib;
 final String myString = "hi";
+
+String param;
 
 class A {
   final String myString = "there";
@@ -109,6 +127,8 @@ class A {
   /// The lovely [A] class's [foo] method.
   /// [myString] - refers to A.myString
   /// [myLib.myString] - refers to the top level myString
-  void foo() {}
+  /// [param] - refers to the parameter of foo.
+  /// [myLib.param] - refers to the top level param.
+  void foo(int param) {}
 }
 ```
