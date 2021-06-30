@@ -4,8 +4,9 @@
 
 The basic steps for releasing a new Dartdoc package are:
 
-1) Run `pub run grinder publish` at the desired commit to validate that the package has no warnings or errors and that basic sanity checks pass.
-2) Run ```DARTDOC_ORIGINAL=[previous version tag] pub run grinder compare-flutter-warnings``` to validate that the new dartdoc version doesn't radically alter dartdoc's behavior for flutter in unexpected ways.   The grinder will compare warnings for you.
+1) Update the `pubspec.yaml` and `CHANGELOG.md` for the new version, and run `grind build` to regenerate files depending on the version of dartdoc.
+2) Run `pub run grinder presubmit` at the desired commit to validate that the package has no warnings or errors and that basic sanity checks pass.
+3) Run ```DARTDOC_ORIGINAL=[previous version tag] pub run grinder compare-flutter-warnings``` to validate that the new dartdoc version doesn't radically alter dartdoc's behavior for flutter in unexpected ways.   The grinder will compare warnings for you.
 
 Temp directories generated are left around after this, so you can compare the output files directly.  Pull the directory names from the output:
 
@@ -39,7 +40,7 @@ However, that does not cover updating the versions in important downstream packa
 
 ## SDK
 
-4) Modify the [DEPS file](https://github.com/dart-lang/sdk/blob/master/DEPS) at the root of the SDK package to increment the dartdoc version.
+4) Modify the [DEPS file](https://github.com/dart-lang/sdk/blob/master/DEPS) at the root of the SDK package to set the dartdoc revision to the commit matching the publish.
 5) Also upgrade any versions of dependent packages.  Check for this with:
 
 ```
@@ -60,9 +61,10 @@ However, that does not cover updating the versions in important downstream packa
 
 8) Use `git cl upload` to upload the Dart SDK.  Link to the release page on GitHub in the CL and once reviewed, submit that change via the submit queue.
 
-
 ## Flutter
+
+Be sure to follow all the best practices in the Flutter repository, listed here are only the specifics related to a dartdoc upgrade.
 
 9) Modify [dev/bots/docs.sh](https://github.com/flutter/flutter/blob/master/dev/bots/docs.sh) to use the new version.
 10) In the pull request, link to the release page on GitHub and describe the results of the compare-flutter-warnings check, above.
-11) Land the pull request after review and tests pass.  After landing, updated docs will appear at https://master-docs-flutter-io.firebaseapp.com/.
+11) Land the pull request after review and tests pass.  After landing, updated docs will appear at https://master-api.flutter.dev/.
