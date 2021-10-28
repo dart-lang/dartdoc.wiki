@@ -28,12 +28,11 @@ The syntax of a documentation comment often looks like a simplified version of a
 
 <constructorPrefixHint> ::= 'new '
 
-<callablePostfixHint> ::= '()'
+<callableHintSuffix> ::= '()'
 
-<commentReference> ::= (<globalScopeReference> '.')? <dartdocIdentifier> ('.' <dartdocIdentifier>)*
+<commentReference> ::= <globalScopeReference>? <dartdocIdentifier> <typeArguments>? ('.' <identifier> <typeArguments>?)*
 
-<globalScopeReference> ::= <packageName> '.' <libraryName>
-  | <libraryName>
+<globalScopeReference> ::= (<packageName> '.')? (<libraryName> '.')
 
 <dartdocIdentifier> ::= <dartIdentifier>
   | ('operator' <whitespace>*)?<operator>
