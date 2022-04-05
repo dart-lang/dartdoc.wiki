@@ -114,7 +114,7 @@ Dartdoc evaluates comment references to Dart symbols by traversing a hierarchy s
 
 ## Examples
 
-* Default constructor: `[MyClass.MyClass]`
+* Unnamed constructor: `[MyClass.new]`
 * Named constructors: `[MyClass.namedConstructor]`
 
 ```dart
