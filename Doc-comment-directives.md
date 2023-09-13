@@ -2,6 +2,14 @@ Dartdoc supports several **directives** within Dart doc comments. Each directive
 
 Doc comment directives look something like `{@DIRECTIVE ARG=VALUE ...}`. Some require a closing directive, such as `{@template}` and `{@endtemplate}`.
 
+## Do not include documentation
+
+You can document an element with a doc comment, and direct dartdoc to _not_ include this documentation in the generated output, by including a line in the doc comment with the `@nodoc` directive.
+
+## Categories
+
+Elements such as libraries and classes can be grouped into categories and sub-categories by adding `{@category CATEGORY NAME}` and `{@subCategory SUB-CATEGORY NAME}` in doc comments. Each category then gets its own documentation page, listing all of the categorized elements.
+
 ## Templates and macros
 
 TODO(srawlins): Document
@@ -59,9 +67,5 @@ This directive embeds the YouTube video with id "oHg5SJYRHA0" into the documenta
 The video URL must have the following format: `https://www.youtube.com/watch?v=oHg5SJYRHA0`. This format can usually be found in the address bar of the browser when viewing a YouTube video.
 
 ## External tools
-
-TODO(srawlins): Document
-
-# Interactivity
 
 TODO(srawlins): Document
