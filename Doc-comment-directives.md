@@ -69,3 +69,11 @@ The video URL must have the following format: `https://www.youtube.com/watch?v=o
 ## External tools
 
 TODO(srawlins): Document
+
+## Canonicalization
+
+Dartdoc uses some heuristics to decide what the public-facing libraries are, and which public-facing library is the "canonical" location for an element. When that heuristic needs to be overridden, a user can use this directive. Example:
+
+```none
+{@canonicalFor some_library.SomeClass}
+```
